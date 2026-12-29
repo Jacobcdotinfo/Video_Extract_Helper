@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict");
+const c=require("../extension/core.js");
+assert.equal(c.classify("https://a.test/master.m3u8").kind,"hls");
+assert.equal(c.classify("https://a.test/stream","application/dash+xml").kind,"dash");
+assert.equal(c.classify("https://a.test/video.mp4?sig=abc").kind,"direct");
+assert.equal(c.classify("https://a.test/chunk-13.m4s","video/mp4"),null);
+assert.equal(c.classify("https://a.test/image.jpg","image/jpeg"),null);
+assert.equal(c.safeURL("file:///tmp/secret"),null);
+assert.equal(c.safeURL("https://user:password@a.test/video.mp4"),null);
+assert.equal(c.safeName("CON"),"media");
+assert.equal(c.safeName("../abc"),"_abc");
+assert.equal(c.candidateName("https://a.test/master.m3u8","Title","m3u8"),"Title");
+console.log("PASS: media classification and URL/name validation");

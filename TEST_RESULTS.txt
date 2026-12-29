@@ -1,0 +1,35 @@
+Video Extract Helper 0.3.0 - release test results
+
+PASS: JavaScript syntax
+PASS: media classification and URL/name validation
+PASS: Reddit grouping, manifest-first selection, multi-video separation, quality sorting, combined bitrate size estimate, HLS child suppression, protected playlist flag
+PASS: tactile state markup, duplicate prevention, refresh-safe feedback, selected quality, rejection/retry, custom save acknowledgement
+PASS: browser download without native calls, Firefox destination, explicit Save As, progress, completion, reveal, rejection
+PASS: companion-missing UI, direct default, conversion gating, notice, recheck unlocks advanced actions
+PASS: simultaneous enqueue/startup/polling; three jobs complete sequentially, no lost wakeup
+PASS: event-page restart recovers queued jobs without repeating interrupted jobs
+PASS: connection failure/disconnect surface errors and release the queue
+PASS: startup watchdog clears an unresponsive port and advances
+PASS: queued/active cancellation, stale progress and next job
+Video Extract Helper queue: Error
+PASS: transient startup storage error recovers on subsequent request
+PASS: real Python native framing + FFprobe/FFmpeg from background queue through saved output
+test_cancel (__main__.NativeTest.test_cancel) ... ok
+test_custom_folder (__main__.NativeTest.test_custom_folder) ... ok
+test_downloads (__main__.NativeTest.test_downloads) ... ok
+test_reddit_style_quality_and_audio (__main__.NativeTest.test_reddit_style_quality_and_audio) ... ok
+test_security (__main__.NativeTest.test_security) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 20.467s
+
+OK
+
+Additional validation:
+- Final sidebar readiness timeout and direct-file label changes: re-ran test_panel_feedback.js and test_browser_mode.js (PASS).
+- XPI manifest version, stable add-on ID, full script membership and ZIP integrity: PASS.
+- Actual Firefox desktop / Windows registration, folder dialog and installer: NOT TESTED (Windows unavailable).
+- Optional Chromium UI smoke test: blocked because local Chromium binary is missing. DOM/mock sidebar regression tests passed.
+- Inno Setup EXE: build recipe and GitHub Actions workflow supplied; compile and Windows install testing pending.
+- PowerShell: Windows parser/runtime unavailable in this environment; workflow includes parser check. Verify the Windows installer on a clean machine before release.
+- No third-party media was fetched; native tests use synthetic locally served fixtures.

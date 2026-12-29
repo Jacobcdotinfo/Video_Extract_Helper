@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Extract Helper</title><link rel="stylesheet" href="panel.css"></head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" alt=""><div><h1>Video Extract Helper</h1><p id="page-title">Current tab</p></div></div>
+  <button id="settings" class="icon" aria-label="Download settings" title="Download settings">⚙</button>
+</header>
+<div id="settings-panel" class="settings" hidden>
+  <label>Browser downloads</label><p class="hint">Uses Firefox’s download folder and Save As preference.</p><label class="check"><input id="always-ask" type="checkbox"> Always ask where to save</label><label>Companion output folder</label><div id="folder" class="folder">Checking companion…</div>
+  <div class="line"><button id="choose-folder" disabled>Choose folder…</button><button id="ping">Check helper</button></div>
+  <p id="connection" class="hint" role="status">Checking optional companion…</p>
+  <a class="release-link" href="https://github.com/Jacobcdotinfo/Video_Extract_Helper/releases" target="_blank" rel="noopener noreferrer">Get the optional Windows companion ↗</a>
+</div>
+<nav aria-label="View"><button id="media-tab" aria-pressed="true">Media <span id="count">0</span></button><button id="jobs-tab" aria-pressed="false">Downloads <span id="job-count">0</span></button></nav>
+<main>
+  <section id="media-view">
+    <div class="toolbar"><input id="search" type="search" aria-label="Filter videos" placeholder="Filter videos…"><button id="scan">Scan</button><button id="clear" class="icon" title="Clear detected media" aria-label="Clear detected media">×</button></div>
+    <aside id="helper-notice" class="helper-notice" hidden><strong>Browser mode</strong><p>Direct files work normally. Merging, streams and conversion require the optional Windows companion.</p><a href="https://github.com/Jacobcdotinfo/Video_Extract_Helper/releases" target="_blank" rel="noopener noreferrer">Get companion ↗</a><button id="check-inline">Check again</button></aside><div id="media-list" class="media-list"></div>
+    <details class="manual"><summary>Add media URL</summary><label for="manual-url">Media URL</label><input id="manual-url" placeholder="https://…" type="url" autocomplete="off" spellcheck="false"><label for="manual-kind">Source type</label><select id="manual-kind"><option value="direct">Direct media</option><option value="hls">HLS playlist</option><option value="dash">DASH manifest</option></select><button id="manual-action">Download as…</button></details>
+  </section>
+  <section id="jobs-view" hidden>
+    <div class="toolbar"><span>Download queue</span><button id="resume-queue" hidden>Resume</button><button id="clear-jobs">Clear finished</button></div><div id="jobs-list"></div>
+  </section>
+  <section id="composer" class="composer" hidden>
+    <div class="line"><h2>Download as</h2><button id="close-compose" class="icon" aria-label="Close download settings">×</button></div>
+    <label for="out-name">Filename</label><input id="out-name" maxlength="100" autocomplete="off">
+    <label for="format">Output format</label><select id="format"><optgroup label="Video"><option>mp4</option><option>mkv</option><option>webm</option><option>mov</option><option>avi</option><option>ts</option></optgroup><optgroup label="Audio"><option>mp3</option><option>m4a</option><option>wav</option><option>flac</option><option>ogg</option><option>opus</option></optgroup><option value="original">Original file (Firefox)</option></select>
+    <label for="mode">Processing</label><select id="mode"><option value="copy">Remux without quality loss</option><option value="encode">Convert / re-encode</option></select>
+    <label class="check"><input id="allow-silent" type="checkbox"> Allow video without audio</label>
+    <label class="check" id="save-as-row"><input id="save-as" type="checkbox"> Choose destination (Save As)</label><p id="mode-help" class="hint"></p><button id="save" class="primary wide">Save</button><p id="compose-feedback" class="download-error" role="status" hidden></p>
+  </section>
+  <div id="status" role="status" aria-live="polite"></div>
+</main>
+<footer><span id="ready-dot" class="dot"></span><span id="footer-status">Browser ready</span><button id="folder-shortcut" class="text">Settings</button></footer>
+<script src="core.js"></script><script src="media.js"></script><script src="panel.js"></script></body></html>

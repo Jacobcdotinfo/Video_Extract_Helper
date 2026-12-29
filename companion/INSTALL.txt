@@ -1,0 +1,24 @@
+VIDEO EXTRACT HELPER - Optional Windows Companion
+Version 0.3.0 installer / host protocol 0.2.0
+
+1. Extract this whole ZIP to any temporary folder.
+2. Finish or cancel any existing companion jobs.
+3. Double-click Install-Companion.cmd.
+4. Setup reuses functional Python with Tkinter and FFmpeg/FFprobe.
+   If missing, it asks before installing through Windows Package Manager.
+5. Open the Firefox add-on sidebar and click Check again.
+   Restart Firefox if the new host isn't recognized.
+
+Installed per user to %LOCALAPPDATA%\Programs\Video Extract Helper Companion.
+Uninstall via Windows Settings > Apps > Video Extract Helper Companion.
+Python, FFmpeg, downloaded media and old development files are retained.
+No Windows service, startup item, or always-running process is installed.
+
+If winget is not installed, install Microsoft App Installer, or install Python
+with Tkinter and FFmpeg/FFprobe manually, then retry. The script accepts optional
+-PythonPath, -FfmpegPath, -FfprobePath, and -DownloadFolder arguments.
+
+A standard EXE setup uses the same scripts; see the repository's build workflow.
+The script installer is not an EXE and is not code signed.
+
+https://github.com/Jacobcdotinfo/Video_Extract_Helper
