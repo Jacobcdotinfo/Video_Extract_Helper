@@ -1,0 +1,72 @@
+name: Build and test release packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - run: |
+          node tests/test_core.js
+          node tests/test_media.js
+          node tests/test_panel_feedback.js
+          node tests/test_browser_mode.js
+          node tests/test_queue.js --native
+          python tests/test_native.py
+
+  package:
+    needs: test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: python scripts/package.py
+
+      - name: Syntax-check Windows scripts
+        shell: powershell
+        run: |
+          Get-ChildItem companion\*.ps1 | ForEach-Object {
+            $tokens=$null; $errs=$null
+            [System.Management.Automation.Language.Parser]::ParseFile($_.FullName,[ref]$tokens,[ref]$errs) | Out-Null
+            if($errs.Count){$errs | Format-List; throw "Invalid PowerShell: $_"}
+          }
+
+      - name: Install Inno Setup 6
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Windows executable
+        shell: pwsh
+        run: |
+          $iscc = Join-Path ([Environment]::GetEnvironmentVariable('ProgramFiles(x86)')) 'Inno Setup 6\ISCC.exe'
+          if (!(Test-Path $iscc)) { throw "Inno compiler not found" }
+          & $iscc installer\VideoExtractHelper.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno compile failed" }
+          Get-ChildItem dist -File | Get-FileHash -Algorithm SHA256 | Format-Table
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Video-Extract-Helper-release-assets
+          path: dist/*
+          if-no-files-found: error
