@@ -124,4 +124,4 @@ Video Extract Helper was conceived, directed and maintained by
 The application was developed collaboratively with OpenAI's
 [ChatGPT](https://chatgpt.com/) and [Codex](https://github.com/codex),
 which provided AI-assisted implementation, debugging, testing,
-documentation and release packaging.
+documentation and release packaging. A person tested it. Obviously. I'm not a monster. But I accept no liability.
