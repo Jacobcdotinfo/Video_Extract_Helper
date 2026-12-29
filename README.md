@@ -115,3 +115,13 @@ For the Windows EXE, install Inno Setup 6 on Windows and compile installer/Video
 ## Attribution
 
 No third-party downloader source or branding is included. Python and FFmpeg are separate upstream projects, installed independently and governed by their own licenses. See THIRD_PARTY.md. A repository-wide source license has not yet been selected by the repository owner.
+
+## Development & Credits
+
+Video Extract Helper was conceived, directed and maintained by
+[jacobc.info](https://github.com/Jacobcdotinfo).
+
+The application was developed collaboratively with OpenAI's
+[ChatGPT](https://chatgpt.com/) and [Codex](https://github.com/codex),
+which provided AI-assisted implementation, debugging, testing,
+documentation and release packaging.
